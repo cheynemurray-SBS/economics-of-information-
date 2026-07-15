@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Economics of Information | BUAD 683</title>
+<style>
+  :root{
+    --maroon: #6a1e2f;
+    --maroon-dark: #4a1520;
+    --gold: #c9a35c;
+    --gold-light: #e8d4a4;
+    --cream: #faf7f0;
+    --ink: #2a2320;
+    --slate: #5b5450;
+    --line: #e3dccb;
+    --white: #ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height:1.65;
+  }
+  .wrap{max-width:900px; margin:0 auto; padding: 0 24px 80px;}
+
+  /* HERO */
+  .hero{
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+    color: var(--white);
+    padding: 64px 24px 56px;
+    position: relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; right:-60px; top:-60px;
+    width:280px; height:280px; border-radius:50%;
+    border: 2px solid rgba(201,163,92,0.35);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; right:20px; top:40px;
+    width:180px; height:180px; border-radius:50%;
+    border: 2px solid rgba(201,163,92,0.25);
+  }
+  .eyebrow{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: var(--gold-light);
+    margin: 0 0 14px;
+  }
+  .hero h1{
+    font-size: clamp(28px, 4.5vw, 42px);
+    margin: 0 0 16px;
+    max-width: 640px;
+    font-weight: 700;
+  }
+  .hero p.lede{
+    max-width: 600px;
+    font-size: 17px;
+    color: rgba(255,255,255,0.88);
+    margin: 0;
+  }
+
+  section{padding: 48px 0; border-bottom: 1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  h2{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: var(--maroon);
+    font-size: 24px;
+    letter-spacing: 0.3px;
+    margin: 0 0 6px;
+    display:flex; align-items:center; gap:12px;
+  }
+  h2 .tag{
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    background: var(--gold);
+    color: var(--maroon-dark);
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight:700;
+  }
+  h3{color: var(--maroon-dark); font-size:18px; margin: 28px 0 8px;}
+  p{color: var(--ink); font-size:16px;}
+
+  /* TWO-COLUMN DEFINITION BOXES */
+  .net-types{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:16px;
+    margin: 20px 0;
+  }
+  @media (max-width:640px){ .net-types{grid-template-columns:1fr;} }
+  .net-box{
+    border: 1px dashed var(--gold);
+    background: #fffdf9;
+    padding: 18px 20px;
+    border-radius:6px;
+  }
+  .net-box strong{color:var(--maroon);}
+
+  /* CALLOUT */
+  .callout{
+    background: var(--maroon);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 26px 28px;
+    margin: 24px 0;
+    position:relative;
+  }
+  .callout .q{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color: var(--gold-light);
+    margin:0 0 10px;
+  }
+  .callout p{color: rgba(255,255,255,0.95); margin:0; font-size:16px;}
+
+  /* CHARACTERISTIC CARDS */
+  .compare{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 28px 0;
+  }
+  @media (max-width:640px){ .compare{grid-template-columns:1fr;} }
+  .card{
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--maroon);
+    padding: 22px 22px 20px;
+    border-radius: 6px;
+  }
+  .card.gold{ border-top-color: var(--gold); }
+  .card h4{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    margin:0 0 4px;
+    font-size:13px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color: var(--slate);
+  }
+  .card .big{
+    font-size: 22px;
+    font-weight:700;
+    color: var(--maroon-dark);
+    margin: 0 0 10px;
+  }
+
+  /* REFLECTION QUESTIONS */
+  .reflect{
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--maroon);
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin: 18px 0;
+  }
+  .reflect label{
+    display:block;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-weight:700;
+    color: var(--maroon-dark);
+    margin-bottom:10px;
+    font-size:15px;
+  }
+  .reflect textarea{
+    width:100%;
+    min-height:90px;
+    padding:12px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    font-family: Georgia, serif;
+    font-size:15px;
+    resize:vertical;
+    background:#fffefb;
+  }
+  .reflect textarea:focus{outline:2px solid var(--gold); border-color:var(--gold);}
+  .save-note{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:12px;
+    color: var(--slate);
+    margin-top:8px;
+  }
+  .save-note .ok{color:#3a7a3a; font-weight:700;}
+
+  /* INSTRUCTOR RESPONSE REVEAL — "wax seal" unlock */
+  .instructor-toggle{ margin-top:16px; }
+  .seal-btn{
+    background: var(--maroon);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px 10px 16px;
+    border-radius: 30px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(74,21,32,0.28);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .seal-btn:hover{ background: var(--maroon-dark); transform: translateY(-1px); }
+  .seal-btn:active{ transform: translateY(0); }
+  .seal-btn .seal-icon{
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 70%);
+    box-shadow: inset 0 0 0 2px var(--maroon-dark);
+    display: inline-block;
+    position: relative;
+    transition: transform 0.4s ease;
+  }
+  .seal-btn.open .seal-icon{ transform: rotate(200deg) scale(0.9); }
+  .seal-btn .seal-icon::after{
+    content:"";
+    position:absolute; inset:5px;
+    border-radius:50%;
+    border: 1px solid rgba(74,21,32,0.35);
+  }
+  .instructor-note{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.4s ease, margin-top 0.4s ease;
+  }
+  .instructor-note.open{
+    max-height: 700px;
+    opacity: 1;
+    margin-top: 14px;
+  }
+  .instructor-note-inner{
+    background: linear-gradient(135deg, #fffdf8 0%, var(--gold-light) 130%);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 18px 20px 16px;
+    position: relative;
+  }
+  .instructor-note-inner::before{
+    content: "Professor Murray's Response";
+    display: block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--maroon);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .instructor-note-inner p{
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .instructor-note-inner p + p{ margin-top: 10px; }
+
+  /* CAROUSEL — More People or Better Message */
+  .carousel{
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin: 22px 0 8px;
+    overflow: hidden;
+  }
+  .carousel-track{
+    position: relative;
+    min-height: 190px;
+  }
+  .slide{
+    display: none;
+    padding: 28px 30px 24px;
+    animation: fadeIn 0.35s ease;
+  }
+  .slide.active{ display: block; }
+  @keyframes fadeIn{
+    from{ opacity: 0; transform: translateX(8px); }
+    to{ opacity: 1; transform: translateX(0); }
+  }
+  .slide-tag{
+    display:inline-block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    background: var(--maroon);
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+  .slide h3{ color: var(--maroon-dark); font-size: 19px; margin-top:0; }
+  .slide p{ margin: 0; font-size: 15.5px; }
+  .carousel-controls{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 14px 20px 18px;
+    background: var(--cream);
+    border-top: 1px solid var(--line);
+  }
+  .carousel-arrow{
+    background: var(--maroon);
+    color: var(--white);
+    border: none;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items:center; justify-content:center;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .carousel-arrow:hover{ background: var(--maroon-dark); transform: scale(1.06); }
+  .carousel-dots{ display: flex; gap: 8px; }
+  .carousel-dot{
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--line);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .carousel-dot.active{
+    background: var(--gold);
+    transform: scale(1.25);
+  }
+
+  /* FLASHCARDS */
+  .flash-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+  }
+  .flashcard{
+    perspective: 1000px;
+    height: 170px;
+    cursor:pointer;
+  }
+  .flashcard-inner{
+    position:relative;
+    width:100%; height:100%;
+    transition: transform 0.55s cubic-bezier(.4,.2,.2,1);
+    transform-style: preserve-3d;
+  }
+  .flashcard.flipped .flashcard-inner{ transform: rotateY(180deg); }
+  .flashcard-face{
+    position:absolute; inset:0;
+    border-radius:8px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding: 18px;
+    backface-visibility:hidden;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+  }
+  .flashcard-front{
+    background: var(--maroon);
+    color: var(--white);
+  }
+  .flashcard-front .term{font-size:17px; font-weight:700;}
+  .flashcard-front .hint{font-size:11px; color: var(--gold-light); margin-top:10px; letter-spacing:1px; text-transform:uppercase;}
+  .flashcard-back{
+    background: var(--gold-light);
+    color: var(--maroon-dark);
+    transform: rotateY(180deg);
+    font-size:13.5px;
+    line-height:1.5;
+  }
+
+  /* FOOTER NAV */
+  .footer-note{
+    text-align:center;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:13px;
+    color: var(--slate);
+    padding: 30px 24px 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap" style="padding:0;">
+    <p class="eyebrow">BUAD 683 &middot; Information &amp; Knowledge Management &middot; Async Module</p>
+    <h1>The Economics of Information</h1>
+    <p class="lede">Data is everywhere. Information is what turns it into something a decision-maker — or a business model — can actually use.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="tag">Core Concept</span> From Data to Value</h2>
+    <p>The expansion of virtual networks has created an extraordinary environment for data: enormous volumes of it are now created, captured, stored, and — when an organization has the capability — analyzed every day. But raw data on its own does very little for a manager.</p>
+    <p>It's worth separating two terms that get used interchangeably in everyday speech but mean something distinct in this course:</p>
+    <div class="net-types">
+      <div class="net-box">
+        <strong>Data</strong>
+        <p style="margin:8px 0 0;">Raw facts and figures — unorganized, without context. A list of numbers, timestamps, or transactions on their own.</p>
+      </div>
+      <div class="net-box">
+        <strong>Information</strong>
+        <p style="margin:8px 0 0;">Data that has been put into context, processed, and given meaning. Information is what a decision-maker can actually use.</p>
+      </div>
+    </div>
+    <p>That raises the central question of this topic: <strong>how can an organization capture value from information and data</strong> — and does that value behave like the value of a physical product, or like something else entirely?</p>
+
+    <div class="callout">
+      <p class="q">Classic Information Goods</p>
+      <p>A classic information good is valued solely for the access it provides to the information it contains — a book, a movie, a research report. Digitization doesn't change what's being valued; it changes the format. An e-book is still a classic information good, just stored and delivered digitally rather than on paper.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="tag">Core Concept</span> Characteristics of Information</h2>
+    <p>Understanding what makes information different from a physical good is essential for capturing its value — and for avoiding the mistake of pricing or managing information as if it were inventory on a shelf. For general managers, four characteristics matter most:</p>
+
+    <div class="compare">
+      <div class="card">
+        <h4>Characteristic</h4>
+        <div class="big">Customizable</div>
+        <p>Can be reshaped into many different forms with minimum additional effort — the same underlying dataset can become a report, a dashboard, a summary, or an alert.</p>
+      </div>
+      <div class="card gold">
+        <h4>Characteristic</h4>
+        <div class="big">Reusable</div>
+        <p>Can be used again and again at minimum additional cost. Unlike a physical product, providing information to a second customer doesn't consume or deplete the original.</p>
+      </div>
+      <div class="card">
+        <h4>Characteristic</h4>
+        <div class="big">Time-Valued</div>
+        <p>Its value is often tied to a specific window of time — a stock quote, a breaking news story, or a competitor's pricing move loses much of its worth once that moment passes.</p>
+      </div>
+      <div class="card gold">
+        <h4>Characteristic</h4>
+        <div class="big">High Margin Potential</div>
+        <p>Because the cost of creating the first unit of information is high but the cost of reproducing and distributing it is nearly zero, information goods are capable of generating significant gross profit margins.</p>
+      </div>
+    </div>
+    <p>Together, these characteristics explain why information doesn't follow the scarcity logic that governs most physical assets — and why the same underlying dataset or content can be repackaged and resold many times over without ever "running out."</p>
+  </section>
+
+  <section>
+    <h2><span class="tag">Interactive</span> More People or Better Message?</h2>
+    <p>Every organization delivering information faces a fundamental trade-off between <strong>reach</strong> (how many people receive the message) and <strong>richness</strong> (how tailored, detailed, and high-quality the message is for each recipient). Historically, you could have one or the other — not both. Advance through the slides below to see how this trade-off plays out.</p>
+
+    <div class="carousel" id="carousel">
+      <div class="carousel-track" id="carouselTrack">
+
+        <div class="slide">
+          <span class="slide-tag">Slide 1 of 5</span>
+          <h3>The Reach vs. Richness Trade-Off</h3>
+          <p><strong>Reach</strong> is the number of people who receive a message or piece of information. <strong>Richness</strong> is the depth, customization, and quality of that message for any one recipient. Traditionally, increasing one meant sacrificing the other.</p>
+        </div>
+
+        <div class="slide">
+          <span class="slide-tag">Slide 2 of 5</span>
+          <h3>More People: The Broadcast Model</h3>
+          <p>A television commercial or a mass-mailed catalog reaches millions of people at a low cost per person. But the message is generic — the same content for every viewer, regardless of their individual needs or interests.</p>
+        </div>
+
+        <div class="slide">
+          <span class="slide-tag">Slide 3 of 5</span>
+          <h3>Better Message: The Personal Model</h3>
+          <p>A financial advisor's one-on-one meeting with a client delivers a highly rich, tailored message — but it can only reach one person at a time, and it's expensive to scale across thousands of clients.</p>
+        </div>
+
+        <div class="slide">
+          <span class="slide-tag">Slide 4 of 5</span>
+          <h3>Digital Networks Break the Trade-Off</h3>
+          <p>Virtual networks and data-driven personalization allow organizations to approach both at once. An e-commerce platform can show millions of customers (reach) individually tailored product recommendations (richness) — something impossible in the physical world.</p>
+        </div>
+
+        <div class="slide">
+          <span class="slide-tag">Slide 5 of 5</span>
+          <h3>The Manager's Question</h3>
+          <p>When evaluating an information strategy, ask: is this investment increasing our reach, our richness, or — thanks to digital networks — genuinely both? Getting this distinction right shapes decisions about CRM systems, marketing personalization, and customer service channels.</p>
+        </div>
+
+      </div>
+
+      <div class="carousel-controls">
+        <button class="carousel-arrow" id="prevSlide" aria-label="Previous slide">&#8592;</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <button class="carousel-arrow" id="nextSlide" aria-label="Next slide">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="tag">Reflect</span> Answer &amp; Compare</h2>
+    <p>Type your response in each box below, then unseal the instructor's response to compare your thinking.</p>
+
+    <div class="reflect">
+      <label>1. Pick an information good you regularly consume (a streaming show, a news article, a research database). Which of the four characteristics of information — customizable, reusable, time-valued, high margin potential — matters most to how that good is priced or delivered?</label>
+      <textarea data-key="q1" placeholder="Type your answer here..."></textarea>
+      <div class="save-note">Not yet saved</div>
+      <div class="instructor-toggle">
+        <button class="seal-btn" type="button" data-target="note-q1"><span class="seal-icon"></span>Unseal Professor Murray's Response</button>
+      </div>
+      <div class="instructor-note" id="note-q1">
+        <div class="instructor-note-inner">
+          <p>Take a streaming service like Netflix as an illustration. The characteristic doing the most work in its business model is <em>reusability</em> — the same piece of content (a film or series) can be streamed to millions of subscribers simultaneously at almost no additional cost per viewer once it's produced. That's fundamentally different from a physical DVD, where each unit sold consumes inventory.</p>
+          <p><em>Time-valued</em> also plays a real role for certain content — a live sports broadcast or breaking documentary tied to current events loses value quickly once the moment passes, which is why platforms price and promote that content differently from an evergreen back-catalog film. Notice how the same good can be shaped by more than one characteristic at once; the goal is to identify which one is driving the pricing or distribution decision you're examining.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reflect">
+      <label>2. Think of a company or product that has managed to increase both reach and richness at the same time. What role did digital/virtual networks play in making that possible?</label>
+      <textarea data-key="q2" placeholder="Type your answer here..."></textarea>
+      <div class="save-note">Not yet saved</div>
+      <div class="instructor-toggle">
+        <button class="seal-btn" type="button" data-target="note-q2"><span class="seal-icon"></span>Unseal Professor Murray's Response</button>
+      </div>
+      <div class="instructor-note" id="note-q2">
+        <div class="instructor-note-inner">
+          <p>A strong example is a company like Amazon or Spotify. Both reach hundreds of millions of users (extreme reach) while simultaneously delivering individualized recommendations, playlists, or product suggestions built from each user's own behavior data (extreme richness) — something a 20th-century retailer or radio station could never do at that scale.</p>
+          <p>The mechanism enabling this is the virtual network itself: because user behavior is captured as data, processed into information, and fed back into an algorithm, the marginal cost of personalizing the experience for one more user is nearly zero. That's the direct link back to the characteristics of information — reusability and low marginal cost are exactly what let a firm serve richness at reach, rather than forcing a trade-off between the two.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reflect">
+      <label>3. A consulting report costs a firm significant time and expertise to produce the first copy — but almost nothing to deliver a second or third copy to another client. What does this imply about how information-based businesses should think about pricing, compared to a firm that sells a physical product?</label>
+      <textarea data-key="q3" placeholder="Type your answer here..."></textarea>
+      <div class="save-note">Not yet saved</div>
+      <div class="instructor-toggle">
+        <button class="seal-btn" type="button" data-target="note-q3"><span class="seal-icon"></span>Unseal Professor Murray's Response</button>
+      </div>
+      <div class="instructor-note" id="note-q3">
+        <div class="instructor-note-inner">
+          <p>Because the first-copy cost is high and every additional copy costs almost nothing, information-based businesses generally can't price based on marginal cost the way a manufacturer does — marginal cost is close to zero, so a marginal-cost price would never recover the original investment. Instead, these businesses typically price based on the <em>value</em> the information delivers to a specific customer or segment, not on what it cost to produce.</p>
+          <p>This is why the same underlying report, software license, or dataset is often sold at different price points to different customer segments (a student discount vs. an enterprise license, for example) — a practice called versioning. A physical goods manufacturer has far less room to do this, since its costs scale much more directly with each additional unit produced.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="tag">Review</span> Flashcards — Economics of Information</h2>
+    <p>Click any card to flip it and check the definition. Use these to self-test before the next synchronous session.</p>
+
+    <div class="flash-grid" id="flashGrid"></div>
+  </section>
+
+</div>
+
+<div class="footer-note">
+  BUAD 683 &middot; Information &amp; Knowledge Management &middot; University of Redlands School of Business
+</div>
+
+<script>
+  // Flashcard data
+  const cards = [
+    {term:"Data", def:"Raw facts and figures without context — a list of numbers or transactions on their own."},
+    {term:"Information", def:"Data that has been put into context, processed, and given meaning so it can be used by a decision-maker."},
+    {term:"Classic Information Good", def:"A good valued solely for the access it provides to the information it contains, such as a book, movie, or e-book."},
+    {term:"Customizable", def:"Information can be reshaped into many different forms — a report, dashboard, or summary — with minimum additional effort."},
+    {term:"Reusable", def:"Information can be used again and again at minimum additional cost, unlike a physical good consumed by use."},
+    {term:"Time-Valued", def:"Information's value is often tied to a specific window of time and can decline sharply once that window passes."},
+    {term:"High Margin Potential", def:"Because the first unit of information is costly to create but nearly free to reproduce, information goods can generate significant gross profit margins."},
+    {term:"Reach", def:"The number of people who receive a given message or piece of information."},
+    {term:"Richness", def:"The depth, customization, and quality of a message or piece of information delivered to a given recipient."},
+    {term:"Reach vs. Richness Trade-Off", def:"The traditional limitation that increasing how many people receive a message required sacrificing how tailored or detailed that message could be — a trade-off digital networks can weaken or break."},
+    {term:"Versioning", def:"Pricing the same underlying information product differently for different customer segments, based on the value each segment receives rather than production cost."}
+  ];
+
+  const grid = document.getElementById('flashGrid');
+  cards.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'flashcard';
+    el.innerHTML = `
+      <div class="flashcard-inner">
+        <div class="flashcard-face flashcard-front">
+          <div class="term">${c.term}</div>
+          <div class="hint">Click to flip</div>
+        </div>
+        <div class="flashcard-face flashcard-back">${c.def}</div>
+      </div>
+    `;
+    el.addEventListener('click', () => el.classList.toggle('flipped'));
+    grid.appendChild(el);
+  });
+
+  // Reflection textarea autosave (localStorage)
+  document.querySelectorAll('.reflect textarea').forEach(ta => {
+    const key = 'buad683_econ_info_' + ta.dataset.key;
+    const noteEl = ta.parentElement.querySelector('.save-note');
+    const saved = localStorage.getItem(key);
+    if (saved) {
+      ta.value = saved;
+      noteEl.innerHTML = '<span class="ok">Saved</span> — restored from your last visit';
+    }
+    let timer;
+    ta.addEventListener('input', () => {
+      noteEl.textContent = 'Typing...';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        localStorage.setItem(key, ta.value);
+        noteEl.innerHTML = '<span class="ok">Saved</span> to this browser';
+      }, 600);
+    });
+  });
+
+  // Instructor response "wax seal" reveal toggles
+  document.querySelectorAll('.seal-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const note = document.getElementById(btn.dataset.target);
+      const isOpen = note.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.innerHTML = isOpen
+        ? '<span class="seal-icon"></span>Hide Professor Murray\'s Response'
+        : '<span class="seal-icon"></span>Unseal Professor Murray\'s Response';
+    });
+  });
+
+  // Carousel — More People or Better Message?
+  (function(){
+    const track = document.getElementById('carouselTrack');
+    const slides = track.querySelectorAll('.slide');
+    const dotsWrap = document.getElementById('carouselDots');
+    let current = 0;
+
+    slides.forEach((s, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
+    });
+    const dots = dotsWrap.querySelectorAll('.carousel-dot');
+
+    function goTo(i){
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (i + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+    goTo(0);
+
+    document.getElementById('prevSlide').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('nextSlide').addEventListener('click', () => goTo(current + 1));
+  })();
+</script>
+
+</body>
+</html>
